@@ -167,6 +167,7 @@ services:
     volumes:
       - "openc3-cmd-tlm-api-tmp-v:/tmp"
       - "openc3-gems-v:/gems"
+      - "./config:/openc3/config:z"
       - "./plugins:/plugins:z"
       - "./cacert.pem:/devel/cacert.pem:z"
     logging:
@@ -198,6 +199,7 @@ services:
       - "openc3-gems-v:/gems:ro"
       - "./plugins:/plugins:z"
       - "./cacert.pem:/devel/cacert.pem:z"
+      - "./config:/openc3/config:z"
     logging:
       driver: "json-file"
       options:
@@ -293,7 +295,7 @@ services:
       start_period: 10s
 
   openc3-cosmos-init:
-    read_only: true
+    read_only: false
     user: "${OPENC3_USER_ID:-1001}:${OPENC3_GROUP_ID:-1001}"
     image: "${OPENC3_REGISTRY}/${OPENC3_NAMESPACE}/openc3-cosmos-init${OPENC3_IMAGE_SUFFIX}:${OPENC3_TAG}"
     restart: on-failure
@@ -305,6 +307,7 @@ services:
     volumes:
       - "openc3-init-tmp-v:/tmp"
       - "openc3-gems-v:/gems"
+      - "./config:/openc3/config:z"
       - "./plugins:/plugins:z"
       - "./cacert.pem:/devel/cacert.pem:z"
     logging:
